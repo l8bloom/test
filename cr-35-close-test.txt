@@ -1,0 +1,1 @@
+Dummy file for the CR-35 close test. Safe to delete.

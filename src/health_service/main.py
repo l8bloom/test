@@ -1,5 +1,7 @@
 """FastAPI application for the health service."""
 
+from importlib.metadata import version as package_version
+
 from fastapi import FastAPI
 
 app = FastAPI(title="Health service")
@@ -21,3 +23,9 @@ def health() -> dict[str, str]:
 def goodbye() -> dict[str, str]:
     """Return a static farewell."""
     return {"message": "Goodbye, world!"}
+
+
+@app.get("/version")
+def version() -> dict[str, str]:
+    """Return the package version declared in pyproject.toml."""
+    return {"version": package_version("health-service")}
